@@ -171,12 +171,3 @@ Each document in the `url_metadata` collection:
 **Indexes:**
 - `url` — unique, for O(1) lookups
 - `collected_at` — for time-based queries and sorting
-
----
-
-## Extending the Service
-
-- **Scheduled refresh**: add a background scheduler (APScheduler) to re-collect stale records
-- **Distributed workers**: swap `asyncio.create_task()` for Celery/ARQ with Redis — the worker module's interface stays unchanged
-- **Rate limiting**: add `slowapi` middleware to the FastAPI app
-- **Auth**: add `fastapi-users` or a custom API-key dependency to the router
